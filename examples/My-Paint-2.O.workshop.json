@@ -1,0 +1,197 @@
+{
+  "formatVersion": 3,
+  "id": "prj_ecec752c",
+  "name": "My Paint 2.O",
+  "lens": "APPLICATION",
+  "description": "A native Android drawing application created entirely within Workshop. Draw freely, select brush colors, adjust brush size, save and clear your artwork.",
+  "stageBackground": "obsidian",
+  "fullScreen": true,
+  "updatedAt": 1797988721062,
+  "objects": [
+    {
+      "id": "obj_ba022eec",
+      "name": "brushSize",
+      "kind": "SLIDER",
+      "x": 0.08,
+      "y": 0,
+      "widthFraction": 0.88,
+      "heightDp": 56,
+      "properties": {
+        "label": {
+          "t": "text",
+          "v": "Brush Size"
+        },
+        "value": {
+          "t": "num",
+          "v": 6
+        },
+        "min": {
+          "t": "num",
+          "v": 1
+        },
+        "max": {
+          "t": "num",
+          "v": 100
+        },
+        "color": {
+          "t": "color",
+          "v": "cyan"
+        }
+      }
+    },
+    {
+      "id": "obj_ce7378c0",
+      "name": "brushColor",
+      "kind": "CHOICE",
+      "x": 0.08,
+      "y": 0.86,
+      "widthFraction": 0.88,
+      "heightDp": 66,
+      "properties": {
+        "label": {
+          "t": "text",
+          "v": "Brush Color"
+        },
+        "choices": {
+          "t": "text",
+          "v": "white, black, violet, green, grey"
+        },
+        "value": {
+          "t": "text",
+          "v": "violet"
+        },
+        "color": {
+          "t": "color",
+          "v": "violet"
+        }
+      }
+    },
+    {
+      "id": "obj_0cd44170",
+      "name": "save",
+      "kind": "BUTTON",
+      "x": 0.08,
+      "y": 0.1,
+      "widthFraction": 0.42,
+      "heightDp": 48,
+      "properties": {
+        "text": {
+          "t": "text",
+          "v": "Save"
+        },
+        "color": {
+          "t": "color",
+          "v": "violet"
+        }
+      }
+    },
+    {
+      "id": "obj_348a4923",
+      "name": "clear",
+      "kind": "BUTTON",
+      "x": 0.54,
+      "y": 0.1,
+      "widthFraction": 0.42,
+      "heightDp": 48,
+      "properties": {
+        "text": {
+          "t": "text",
+          "v": "Clear"
+        },
+        "color": {
+          "t": "color",
+          "v": "violet"
+        }
+      }
+    }
+  ],
+  "tables": [],
+  "records": [],
+  "relationships": [],
+  "rules": [
+    {
+      "id": "rul_c0b705f9",
+      "trigger": "ON_TOUCH_START",
+      "sourceObjectId": "@stage",
+      "secondaryObjectId": "",
+      "enabled": true,
+      "actions": [
+        {
+          "id": "act_1f80886f",
+          "type": "BEGIN_PATH",
+          "targetId": "@stage",
+          "propertyKey": "",
+          "expression": "touchX",
+          "secondaryExpr": "touchY",
+          "fieldMappings": {
+            "color": "brushColor",
+            "width": "brushSize"
+          },
+          "repeatCountExpr": "3",
+          "nestedSteps": []
+        }
+      ]
+    },
+    {
+      "id": "rul_af09b619",
+      "trigger": "ON_TOUCH_MOVE",
+      "sourceObjectId": "@stage",
+      "secondaryObjectId": "",
+      "enabled": true,
+      "actions": [
+        {
+          "id": "act_ed92d4e6",
+          "type": "APPEND_POINT",
+          "targetId": "@stage",
+          "propertyKey": "",
+          "expression": "touchX",
+          "secondaryExpr": "touchY",
+          "fieldMappings": {},
+          "repeatCountExpr": "3",
+          "nestedSteps": []
+        }
+      ]
+    },
+    {
+      "id": "rul_00ebb857",
+      "trigger": "ON_TAP",
+      "sourceObjectId": "obj_0cd44170",
+      "secondaryObjectId": "",
+      "enabled": true,
+      "actions": [
+        {
+          "id": "act_4a807236",
+          "type": "SAVE_DRAWING",
+          "targetId": "@stage",
+          "propertyKey": "",
+          "expression": "touchX",
+          "secondaryExpr": "touchY",
+          "fieldMappings": {},
+          "repeatCountExpr": "3",
+          "nestedSteps": []
+        }
+      ]
+    },
+    {
+      "id": "rul_39f2b451",
+      "trigger": "ON_TAP",
+      "sourceObjectId": "obj_348a4923",
+      "secondaryObjectId": "",
+      "enabled": true,
+      "actions": [
+        {
+          "id": "act_e3a89418",
+          "type": "CLEAR_DRAWING",
+          "targetId": "@stage",
+          "propertyKey": "",
+          "expression": "touchX",
+          "secondaryExpr": "touchY",
+          "fieldMappings": {},
+          "repeatCountExpr": "3",
+          "nestedSteps": []
+        }
+      ]
+    }
+  ],
+  "variables": []
+}

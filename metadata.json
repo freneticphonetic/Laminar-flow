@@ -1,0 +1,6 @@
+{
+  "name": "Workshop",
+  "description": "An integrated, local-first end-user development environment for Android built around Objects, Properties, Events, Actions, and Relationships.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

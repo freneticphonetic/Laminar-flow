@@ -1,0 +1,14 @@
+{
+  "formatVersion": 1, "id": "quick-log-example", "name": "Quick Log", "lens": "APPLICATION",
+  "description": "An editable example of events, actions, records and live formulas.",
+  "objects": [
+    {"id":"heading","name":"Quick Log","kind":"HEADING","x":0.06,"y":0.04,"widthFraction":0.88,"heightDp":48,"properties":{"text":{"t":"text","v":"Quick Log"}}},
+    {"id":"name_field","name":"Name field","kind":"TEXT_INPUT","x":0.06,"y":0.15,"widthFraction":0.88,"heightDp":58,"properties":{"label":{"t":"text","v":"Name"},"placeholder":{"t":"text","v":"Enter a note"},"value":{"t":"text","v":""}}},
+    {"id":"save","name":"Save button","kind":"BUTTON","x":0.06,"y":0.31,"widthFraction":0.44,"heightDp":48,"properties":{"text":{"t":"text","v":"Save"},"color":{"t":"color","v":"violet"}}},
+    {"id":"count","name":"Count","kind":"FORMULA_BLOCK","x":0.54,"y":0.31,"widthFraction":0.4,"heightDp":48,"properties":{"label":{"t":"text","v":"Entries"},"formula":{"t":"text","v":"=count(Entries)"}}},
+    {"id":"records","name":"Saved notes","kind":"RECORD_LIST","x":0.06,"y":0.48,"widthFraction":0.88,"heightDp":180,"properties":{"title":{"t":"text","v":"Notes"},"tableId":{"t":"text","v":"entries"}}}
+  ],
+  "tables":[{"id":"entries","name":"Entries","fields":[{"id":"f_name","name":"Name","type":"TEXT"},{"id":"f_date","name":"Date","type":"DATE"}]}],
+  "records":[], "relationships":[], "variables":[],
+  "rules":[{"id":"save_rule","trigger":"ON_TAP","sourceObjectId":"save","enabled":true,"condition":{"leftExpr":"Name field.value","op":"IS_NOT_EMPTY"},"actions":[{"id":"create","type":"CREATE_RECORD","targetId":"entries","fieldMappings":{"Name":"Name field.value","Date":"Current date"}},{"id":"clear","type":"CLEAR_INPUT","targetId":"name_field"},{"id":"message","type":"SHOW_MESSAGE","expression":"\"Record saved\""}]}]
+}

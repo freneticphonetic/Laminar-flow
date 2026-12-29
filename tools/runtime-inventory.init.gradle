@@ -1,0 +1,16 @@
+allprojects {
+  afterEvaluate { p ->
+    if (p.path in [':app',':runner']) {
+      p.tasks.register('writeRuntimeInventory') {
+        doLast {
+          def conf = p.configurations.getByName(p.path==':app' ? 'debugRuntimeClasspath' : 'releaseRuntimeClasspath')
+          def list = conf.incoming.artifactView { componentFilter { it instanceof org.gradle.api.artifacts.component.ModuleComponentIdentifier } }.artifacts.artifacts.collect {
+            def id=it.id.componentIdentifier
+            [group:id.group,artifact:id.module,version:id.version,file:it.file.absolutePath]
+          }.unique().sort{it.group+':'+it.artifact+':'+it.version}
+          new File(p.rootProject.projectDir,p.path.substring(1)+'-inventory.tmp.json').text=groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(list))
+        }
+      }
+    }
+  }
+}

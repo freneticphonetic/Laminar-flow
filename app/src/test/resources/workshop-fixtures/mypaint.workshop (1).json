@@ -1,0 +1,216 @@
+{
+  "formatVersion": 3,
+  "id": "prj_8e2a405c",
+  "name": "MyPaint",
+  "lens": "APPLICATION",
+  "description": "Blank applications workspace",
+  "stageBackground": "obsidian",
+  "fullScreen": true,
+  "updatedAt": 1797974005428,
+  "objects": [
+    {
+      "id": "obj_92e07c23",
+      "name": "Drawing Surface",
+      "kind": "DRAWING_SURFACE",
+      "x": 0.014467592351138592,
+      "y": 0,
+      "widthFraction": 0.9399999976158142,
+      "heightDp": 520,
+      "properties": {
+        "color": {
+          "t": "color",
+          "v": "white"
+        },
+        "brushColor": {
+          "t": "text",
+          "v": "violet"
+        },
+        "strokeWidth": {
+          "t": "num",
+          "v": 4
+        },
+        "value": {
+          "t": "text",
+          "v": "=1"
+        },
+        "savedDrawing": {
+          "t": "text",
+          "v": "[]"
+        }
+      }
+    },
+    {
+      "id": "obj_07d0f301",
+      "name": "undo",
+      "kind": "BUTTON",
+      "x": 0.03999999910593033,
+      "y": 0.6000000238418579,
+      "widthFraction": 0.3065875768661499,
+      "heightDp": 48,
+      "properties": {
+        "text": {
+          "t": "text",
+          "v": "undo"
+        },
+        "color": {
+          "t": "color",
+          "v": "violet"
+        }
+      }
+    },
+    {
+      "id": "obj_04f0f09f",
+      "name": "save",
+      "kind": "BUTTON",
+      "x": 0.36000001430511475,
+      "y": 0.6000000238418579,
+      "widthFraction": 0.3035512864589691,
+      "heightDp": 48,
+      "properties": {
+        "text": {
+          "t": "text",
+          "v": "save"
+        },
+        "color": {
+          "t": "color",
+          "v": "violet"
+        }
+      }
+    },
+    {
+      "id": "obj_62131f28",
+      "name": "colors",
+      "kind": "CHOICE",
+      "x": 0.6800000071525574,
+      "y": 0.6000000238418579,
+      "widthFraction": 0.30230626463890076,
+      "heightDp": 62,
+      "properties": {
+        "label": {
+          "t": "text",
+          "v": "colors"
+        },
+        "choices": {
+          "t": "text",
+          "v": "black, white, violet"
+        },
+        "value": {
+          "t": "text",
+          "v": "color"
+        },
+        "color": {
+          "t": "text",
+          "v": "brushColor"
+        }
+      }
+    }
+  ],
+  "tables": [],
+  "records": [],
+  "relationships": [],
+  "rules": [
+    {
+      "id": "rul_63b34bca",
+      "trigger": "ON_TOUCH_START",
+      "sourceObjectId": "obj_92e07c23",
+      "secondaryObjectId": "",
+      "enabled": true,
+      "actions": [
+        {
+          "id": "act_682da388",
+          "type": "BEGIN_PATH",
+          "targetId": "obj_92e07c23",
+          "propertyKey": "",
+          "expression": "touchX",
+          "secondaryExpr": "touchY",
+          "fieldMappings": {
+            "color": "colors"
+          },
+          "repeatCountExpr": "3",
+          "nestedSteps": []
+        }
+      ]
+    },
+    {
+      "id": "rul_62c30c4d",
+      "trigger": "ON_TOUCH_MOVE",
+      "sourceObjectId": "obj_92e07c23",
+      "secondaryObjectId": "",
+      "enabled": true,
+      "actions": [
+        {
+          "id": "act_dfabb5d6",
+          "type": "APPEND_POINT",
+          "targetId": "obj_92e07c23",
+          "propertyKey": "",
+          "expression": "touchX",
+          "secondaryExpr": "touchY",
+          "fieldMappings": {},
+          "repeatCountExpr": "3",
+          "nestedSteps": []
+        }
+      ]
+    },
+    {
+      "id": "rul_da48c9ad",
+      "trigger": "ON_TOUCH_END",
+      "sourceObjectId": "obj_92e07c23",
+      "secondaryObjectId": "",
+      "enabled": true,
+      "actions": [
+        {
+          "id": "act_c660a711",
+          "type": "END_PATH",
+          "targetId": "obj_92e07c23",
+          "propertyKey": "",
+          "expression": "touchX",
+          "secondaryExpr": "touchY",
+          "fieldMappings": {},
+          "repeatCountExpr": "3",
+          "nestedSteps": []
+        }
+      ]
+    },
+    {
+      "id": "rul_8ea1f2aa",
+      "trigger": "ON_TAP",
+      "sourceObjectId": "obj_07d0f301",
+      "secondaryObjectId": "",
+      "enabled": true,
+      "actions": [
+        {
+          "id": "act_63645bb6",
+          "type": "UNDO_DRAWING",
+          "targetId": "obj_92e07c23",
+          "propertyKey": "",
+          "expression": "touchX",
+          "secondaryExpr": "touchY",
+          "fieldMappings": {},
+          "repeatCountExpr": "3",
+          "nestedSteps": []
+        }
+      ]
+    },
+    {
+      "id": "rul_fc9f8808",
+      "trigger": "ON_TAP",
+      "sourceObjectId": "obj_04f0f09f",
+      "secondaryObjectId": "",
+      "enabled": true,
+      "actions": [
+        {
+          "id": "act_03384dda",
+          "type": "SAVE_DRAWING",
+          "targetId": "obj_92e07c23",
+          "propertyKey": "",
+          "expression": "touchX",
+          "secondaryExpr": "touchY",
+          "fieldMappings": {},
+          "repeatCountExpr": "3",
+          "nestedSteps": []
+        }
+      ]
+    }
+  ],
+  "variables": []
+}

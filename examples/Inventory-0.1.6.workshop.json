@@ -1,0 +1,269 @@
+{
+  "formatVersion": 5,
+  "id": "workshop_inventory016",
+  "name": "Inventory — Behavior Demo",
+  "lens": "APPLICATION",
+  "description": "Select a row; change quantity using one reusable behavior. The selected label is bound to a formula.",
+  "stageBackground": "obsidian",
+  "objects": [
+    {
+      "id": "heading",
+      "name": "Inventory",
+      "kind": "HEADING",
+      "x": 0.05,
+      "y": 0.02,
+      "widthFraction": 0.9,
+      "heightDp": 42,
+      "properties": {
+        "text": {
+          "t": "text",
+          "v": "Inventory"
+        },
+        "color": {
+          "t": "text",
+          "v": "violet"
+        }
+      }
+    },
+    {
+      "id": "inv_list",
+      "name": "Items",
+      "kind": "RECORD_LIST",
+      "x": 0.05,
+      "y": 0.12,
+      "widthFraction": 0.9,
+      "heightDp": 200,
+      "properties": {
+        "title": {
+          "t": "text",
+          "v": "Select an item"
+        },
+        "tableId": {
+          "t": "text",
+          "v": "inventory"
+        },
+        "color": {
+          "t": "text",
+          "v": "cyan"
+        },
+        "value": {
+          "t": "text",
+          "v": ""
+        }
+      }
+    },
+    {
+      "id": "quantity_label",
+      "name": "Selected quantity",
+      "kind": "LABEL",
+      "x": 0.05,
+      "y": 0.57,
+      "widthFraction": 0.9,
+      "heightDp": 48,
+      "properties": {
+        "text": {
+          "t": "text",
+          "v": "Selected quantity"
+        },
+        "formula": {
+          "t": "text",
+          "v": "recordfield(inv_list.value, \"Item\") + \" · Quantity: \" + recordfield(inv_list.value, \"Quantity\")"
+        },
+        "color": {
+          "t": "text",
+          "v": "violet"
+        }
+      }
+    },
+    {
+      "id": "decrease",
+      "name": "Decrease",
+      "kind": "BUTTON",
+      "x": 0.05,
+      "y": 0.69,
+      "widthFraction": 0.43,
+      "heightDp": 52,
+      "properties": {
+        "text": {
+          "t": "text",
+          "v": "− 1"
+        },
+        "color": {
+          "t": "text",
+          "v": "violet"
+        }
+      }
+    },
+    {
+      "id": "increase",
+      "name": "Increase",
+      "kind": "BUTTON",
+      "x": 0.52,
+      "y": 0.69,
+      "widthFraction": 0.43,
+      "heightDp": 52,
+      "properties": {
+        "text": {
+          "t": "text",
+          "v": "+ 1"
+        },
+        "color": {
+          "t": "text",
+          "v": "violet"
+        }
+      }
+    },
+    {
+      "id": "count_label",
+      "name": "Total",
+      "kind": "LABEL",
+      "x": 0.05,
+      "y": 0.83,
+      "widthFraction": 0.9,
+      "heightDp": 48,
+      "properties": {
+        "text": {
+          "t": "text",
+          "v": "Total"
+        },
+        "formula": {
+          "t": "text",
+          "v": "\"Total units: \" + sum(Inventory.Quantity)"
+        },
+        "color": {
+          "t": "text",
+          "v": "cyan"
+        }
+      }
+    }
+  ],
+  "tables": [
+    {
+      "id": "inventory",
+      "name": "Inventory",
+      "fields": [
+        {
+          "id": "item",
+          "name": "Item",
+          "type": "TEXT"
+        },
+        {
+          "id": "qty",
+          "name": "Quantity",
+          "type": "NUMBER"
+        }
+      ]
+    }
+  ],
+  "records": [
+    {
+      "id": "pencils",
+      "tableId": "inventory",
+      "values": {
+        "Item": "Pencils",
+        "Quantity": "8"
+      },
+      "createdAt": 1
+    },
+    {
+      "id": "notebooks",
+      "tableId": "inventory",
+      "values": {
+        "Item": "Notebooks",
+        "Quantity": "3"
+      },
+      "createdAt": 2
+    }
+  ],
+  "relationships": [],
+  "variables": [],
+  "rules": [
+    {
+      "id": "adjust",
+      "trigger": "ON_BEHAVIOR_CALL",
+      "sourceObjectId": "",
+      "secondaryObjectId": "",
+      "enabled": true,
+      "actions": [
+        {
+          "id": "guard",
+          "type": "IF_ELSE",
+          "targetId": "",
+          "propertyKey": "IS_TRUE",
+          "expression": "and(not(eq(inv_list.value, \"\")), not(lt(recordfield(inv_list.value, \"Quantity\") + behaviorInput, 0)))",
+          "secondaryExpr": "",
+          "fieldMappings": {},
+          "repeatCountExpr": "3",
+          "nestedSteps": [
+            {
+              "id": "change",
+              "type": "UPDATE_RECORD",
+              "targetId": "inventory",
+              "propertyKey": "Quantity",
+              "expression": "inv_list.value",
+              "secondaryExpr": "recordfield(inv_list.value, \"Quantity\") + behaviorInput",
+              "fieldMappings": {},
+              "repeatCountExpr": "3",
+              "nestedSteps": []
+            }
+          ],
+          "elseSteps": [
+            {
+              "id": "msg",
+              "type": "SHOW_MESSAGE",
+              "targetId": "",
+              "propertyKey": "",
+              "expression": "\"Select an item; quantity cannot be negative.\"",
+              "secondaryExpr": "",
+              "fieldMappings": {},
+              "repeatCountExpr": "3",
+              "nestedSteps": []
+            }
+          ]
+        }
+      ],
+      "behaviorName": "Adjust selected quantity",
+      "behaviorInputType": "Number"
+    },
+    {
+      "id": "plus",
+      "trigger": "ON_TAP",
+      "sourceObjectId": "increase",
+      "secondaryObjectId": "",
+      "enabled": true,
+      "actions": [
+        {
+          "id": "plus_call",
+          "type": "CALL_BEHAVIOR",
+          "targetId": "adjust",
+          "propertyKey": "",
+          "expression": "1",
+          "secondaryExpr": "quantity_label",
+          "fieldMappings": {},
+          "repeatCountExpr": "3",
+          "nestedSteps": []
+        }
+      ]
+    },
+    {
+      "id": "minus",
+      "trigger": "ON_TAP",
+      "sourceObjectId": "decrease",
+      "secondaryObjectId": "",
+      "enabled": true,
+      "actions": [
+        {
+          "id": "minus_call",
+          "type": "CALL_BEHAVIOR",
+          "targetId": "adjust",
+          "propertyKey": "",
+          "expression": "-1",
+          "secondaryExpr": "quantity_label",
+          "fieldMappings": {},
+          "repeatCountExpr": "3",
+          "nestedSteps": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,282 @@
+{
+  "formatVersion": 2,
+  "id": "recursive-foundations-demo",
+  "name": "Little Workshop",
+  "lens": "APPLICATION",
+  "description": "Ordinary Workshop objects and rules. No special runtime behavior.",
+  "objects": [
+    {
+      "id": "title",
+      "name": "Title",
+      "kind": "HEADING",
+      "x": 0.05,
+      "y": 0.015,
+      "widthFraction": 0.9,
+      "heightDp": 40,
+      "properties": {
+        "text": {
+          "t": "text",
+          "v": "Little Workshop"
+        },
+        "color": {
+          "t": "color",
+          "v": "violet"
+        }
+      }
+    },
+    {
+      "id": "add_button",
+      "name": "Add Button",
+      "kind": "BUTTON",
+      "x": 0.05,
+      "y": 0.09,
+      "widthFraction": 0.42,
+      "heightDp": 48,
+      "properties": {
+        "text": {
+          "t": "text",
+          "v": "+ Button"
+        },
+        "color": {
+          "t": "color",
+          "v": "violet"
+        }
+      }
+    },
+    {
+      "id": "add_label",
+      "name": "Add Label",
+      "kind": "BUTTON",
+      "x": 0.52,
+      "y": 0.09,
+      "widthFraction": 0.42,
+      "heightDp": 48,
+      "properties": {
+        "text": {
+          "t": "text",
+          "v": "+ Label"
+        },
+        "color": {
+          "t": "color",
+          "v": "violet"
+        }
+      }
+    },
+    {
+      "id": "canvas",
+      "name": "My editable canvas",
+      "kind": "AUTHORING_CANVAS",
+      "x": 0.05,
+      "y": 0.19,
+      "widthFraction": 0.9,
+      "heightDp": 285,
+      "properties": {
+        "label": {
+          "t": "text",
+          "v": "My editable canvas"
+        },
+        "color": {
+          "t": "color",
+          "v": "violet"
+        },
+        "editable": {
+          "t": "bool",
+          "v": true
+        }
+      }
+    },
+    {
+      "id": "inspector",
+      "name": "Object inspector",
+      "kind": "OBJECT_INSPECTOR",
+      "x": 0.05,
+      "y": 0.68,
+      "widthFraction": 0.9,
+      "heightDp": 66,
+      "properties": {
+        "label": {
+          "t": "text",
+          "v": "Object inspector"
+        },
+        "color": {
+          "t": "color",
+          "v": "violet"
+        }
+      }
+    },
+    {
+      "id": "undo",
+      "name": "Undo",
+      "kind": "BUTTON",
+      "x": 0.05,
+      "y": 0.8,
+      "widthFraction": 0.27,
+      "heightDp": 45,
+      "properties": {
+        "text": {
+          "t": "text",
+          "v": "Undo"
+        },
+        "color": {
+          "t": "color",
+          "v": "slate"
+        }
+      }
+    },
+    {
+      "id": "delete",
+      "name": "Delete",
+      "kind": "BUTTON",
+      "x": 0.36,
+      "y": 0.8,
+      "widthFraction": 0.27,
+      "heightDp": 45,
+      "properties": {
+        "text": {
+          "t": "text",
+          "v": "Delete"
+        },
+        "color": {
+          "t": "color",
+          "v": "coral"
+        }
+      }
+    },
+    {
+      "id": "save",
+      "name": "Save",
+      "kind": "BUTTON",
+      "x": 0.67,
+      "y": 0.8,
+      "widthFraction": 0.27,
+      "heightDp": 45,
+      "properties": {
+        "text": {
+          "t": "text",
+          "v": "Save"
+        },
+        "color": {
+          "t": "color",
+          "v": "mint"
+        }
+      }
+    }
+  ],
+  "tables": [],
+  "records": [],
+  "relationships": [],
+  "variables": [],
+  "rules": [
+    {
+      "id": "r_add_button",
+      "trigger": "ON_TAP",
+      "sourceObjectId": "add_button",
+      "enabled": true,
+      "actions": [
+        {
+          "id": "a_create_btn",
+          "type": "CREATE_OBJECT",
+          "targetId": "canvas",
+          "propertyKey": "BUTTON",
+          "expression": ""
+        },
+        {
+          "id": "a_select_btn",
+          "type": "SELECT_OBJECT",
+          "targetId": "@lastCreated",
+          "propertyKey": "",
+          "expression": ""
+        },
+        {
+          "id": "a_inspect_btn",
+          "type": "OPEN_INSPECTOR",
+          "targetId": "@selected",
+          "propertyKey": "",
+          "expression": ""
+        }
+      ]
+    },
+    {
+      "id": "r_add_label",
+      "trigger": "ON_TAP",
+      "sourceObjectId": "add_label",
+      "enabled": true,
+      "actions": [
+        {
+          "id": "a_create_lbl",
+          "type": "CREATE_OBJECT",
+          "targetId": "canvas",
+          "propertyKey": "LABEL",
+          "expression": ""
+        },
+        {
+          "id": "a_select_lbl",
+          "type": "SELECT_OBJECT",
+          "targetId": "@lastCreated",
+          "propertyKey": "",
+          "expression": ""
+        },
+        {
+          "id": "a_inspect_lbl",
+          "type": "OPEN_INSPECTOR",
+          "targetId": "@selected",
+          "propertyKey": "",
+          "expression": ""
+        }
+      ]
+    },
+    {
+      "id": "r_undo",
+      "trigger": "ON_TAP",
+      "sourceObjectId": "undo",
+      "enabled": true,
+      "actions": [
+        {
+          "id": "a_undo",
+          "type": "UNDO_AUTHORING",
+          "targetId": "",
+          "propertyKey": "",
+          "expression": ""
+        }
+      ]
+    },
+    {
+      "id": "r_delete",
+      "trigger": "ON_TAP",
+      "sourceObjectId": "delete",
+      "enabled": true,
+      "actions": [
+        {
+          "id": "a_del",
+          "type": "DELETE_OBJECT",
+          "targetId": "@selected",
+          "propertyKey": "",
+          "expression": ""
+        }
+      ]
+    },
+    {
+      "id": "r_save",
+      "trigger": "ON_TAP",
+      "sourceObjectId": "save",
+      "enabled": true,
+      "actions": [
+        {
+          "id": "a_save",
+          "type": "SAVE_DEFINITION",
+          "targetId": "",
+          "propertyKey": "",
+          "expression": ""
+        },
+        {
+          "id": "a_msg",
+          "type": "SHOW_MESSAGE",
+          "targetId": "",
+          "propertyKey": "",
+          "expression": "\"Saved editable canvas\""
+        }
+      ]
+    }
+  ],
+  "stageBackground": "obsidian"
+}

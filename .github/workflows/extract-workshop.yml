@@ -1,0 +1,45 @@
+name: Extract Workshop source
+on:
+  push:
+    paths:
+      - '.github/workflows/extract-workshop.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract and commit
+        run: |
+          python3 - <<'PY'
+          import zipfile, pathlib, stat, subprocess
+          root = pathlib.Path.cwd()
+          with zipfile.ZipFile('Workshop-0.1.6-source.zip') as z:
+              files = []
+              for i in z.infolist():
+                  p = root / i.filename
+                  if not p.resolve().is_relative_to(root) or '.git' in p.relative_to(root).parts or stat.S_ISLNK(i.external_attr >> 16):
+                      raise ValueError(i.filename)
+                  if i.is_dir():
+                      continue
+                  data = z.read(i)
+                  if p.exists() and p.read_bytes() != data:
+                      if i.filename == '.gitignore':
+                          data = data + b'\n' + p.read_bytes()
+                      else:
+                          print('Replacing existing file with archived version:', i.filename)
+                  files.append((i, p, data))
+              for i, p, data in files:
+                  p.parent.mkdir(parents=True, exist_ok=True)
+                  p.write_bytes(data)
+                  if i.external_attr >> 16 & 0o111:
+                      p.chmod(0o755)
+                  subprocess.run(['git', 'add', '-f', '--', i.filename], check=True)
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git diff --cached --quiet && exit 0
+          git commit -m 'Extract Workshop 0.1.6 source archive'
+          git push
