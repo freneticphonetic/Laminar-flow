@@ -1,8 +1,10 @@
 <div align="center">
 
-<img src="docs/workshop-banner.svg" alt="Workshop — The means of software production, in your pocket." width="100%">
+<img src="docs/workshop-banner.svg" alt="Laminar Flow — The means of software production, in your pocket." width="100%">
 
-**An independent, local-first software-authoring environment for Android.**
+**An independent, local-first visual software authoring environment for Android.**
+
+*Formerly Workshop · Current build metadata: 0.1.6 preview*
 
 [![Version](https://img.shields.io/badge/version-0.1.6_preview-76529e)](docs/WORKSHOP-0.1.6.md)
 [![Platform](https://img.shields.io/badge/platform-Android-55406d)](#build-from-source)
@@ -18,9 +20,9 @@
 
 A phone is a general-purpose computer. It should also be a place where its owner can make software.
 
-Workshop brings software construction, experimentation, execution and distribution into a native Android environment. Begin with a blank project, compose objects and their behavior, inspect the results, and build an independently installable application — without a mandatory desktop, cloud build service, account or AI dependency.
+Laminar Flow (formerly Workshop) brings software construction, experimentation, execution and distribution into a native Android environment. Begin with a blank project, compose objects and their behavior, inspect the results, and build an independently installable application — without a mandatory desktop, cloud build service, account or AI dependency.
 
-Workshop is not a collection of application templates disguised as a programming environment. Its ambition is to provide reusable primitives from which applications, databases, games, documents and eventually new authoring environments can emerge.
+Laminar Flow is not a collection of application templates disguised as a programming environment. Its ambition is to provide reusable primitives from which applications, databases, games, documents and eventually new authoring environments can emerge.
 
 ## Philosophy
 
@@ -29,7 +31,7 @@ Workshop is not a collection of application templates disguised as a programming
 | **Create offline** | Local authoring and native APK generation without a required network connection. |
 | **Understand** | Expose program structure, event inputs, state and execution rather than hiding behavior behind automation. |
 | **Modify** | Preserve editable project definitions and imported source files. |
-| **Distribute independently** | Produce native APKs that run without Workshop installed. |
+| **Distribute independently** | Produce native APKs that run without Laminar Flow installed. |
 | **Learn by making** | Make programming concepts accessible through useful, personally authored software. |
 
 Simplicity is an entry point, not a ceiling. The author remains responsible for creative and programmatic decisions; the environment should expand what can be expressed, not substitute its own decisions.
@@ -55,7 +57,7 @@ These are complementary perspectives, not a mandatory linear wizard.
 
 The shared vocabulary is **objects · properties · events · actions · relationships**. Drawing, inventory management and other examples exercise that vocabulary rather than defining the limits of the system.
 
-## Current capabilities · 0.1.6 preview
+## Current capabilities · development snapshot
 
 - Blank projects and optional starters; native preview and local project storage.
 - Direct object manipulation, exact sizing, rotation, whole-screen input and drawing.
@@ -66,14 +68,26 @@ The shared vocabulary is **objects · properties · events · actions · relatio
 - Editable JSON import/export, native APK packaging and restricted source-backed Java builds.
 - First-level recursive authoring through editable canvases and object inspectors.
 
+### Expanded composable primitives
+
+The current development tree extends the shared authoring model with:
+
+- **Media:** playback, transport controls, position, volume, metadata, local and remote media, and playlists.
+- **Networking and data:** HTTP/API requests, configurable authentication, headers and parameters, JSON path extraction and data binding.
+- **Storage:** user-selected files, import/export and persistent key-value data.
+- **Drawing and games:** brushes, layers, opacity, undo/redo, pixel sprites, animation, collision detection and touch controls.
+- **Behavior:** reusable actions, expressions, conditions, timers and custom events.
+
+These are intended to compose across applications, databases, games and documents, rather than define separate restricted toolsets. The development tree includes expanded runtime and authoring code; full end-to-end acceptance of every combination, especially in independently installed APKs, remains outstanding. The application version metadata still identifies the 0.1.6 preview; this is not an announcement of a verified 0.2.0 release.
+
 See the [0.1.6 release notes](docs/WORKSHOP-0.1.6.md) for precise implementation boundaries and device acceptance procedures. The preview is not a universal Android compiler or a complete visual programming language.
 
 ## Example projects
 
-- [**My Paint 2.O**](examples/My-Paint-2.O.workshop.json) — independently authored by Alexandria within Workshop; a full-screen drawing app with adjustable brush size, five colors, Save and Clear. Import the editable JSON to inspect its four objects and four event rules, run it, modify it or export an independent APK.
+- [**My Paint 2.O**](examples/My-Paint-2.O.workshop.json) — independently authored by Alexandria within Workshop (now Laminar Flow); a full-screen drawing app with adjustable brush size, five colors, Save and Clear. Import the editable JSON to inspect its four objects and four event rules, run it, modify it or export an independent APK.
 - [**Inventory**](examples/Inventory-0.1.6.workshop.json) — demonstrates records, expressions and reusable behaviors.
 
-Download the project JSON and import it into Workshop. These are editable examples, not required application templates.
+Download the project JSON and import it into Laminar Flow. These are editable examples, not required application templates.
 
 ## From project to independent application
 
@@ -85,7 +99,7 @@ Download the project JSON and import it into Workshop. These are editable exampl
 
 The native packager embeds the project in a precompiled runtime, derives a stable package ID, applies the launcher label, aligns resources, signs with a per-project Android Keystore RSA key and verifies the v2 signature and package identity. The resulting app runs independently and stores its records locally.
 
-Keep an editable JSON copy separately from the executable. Re-exporting the same project preserves its package identity; importing as a new copy creates a new identity. On-device signing keys are non-exportable and installation-specific. Preserve the original Workshop installation to retain update compatibility, or use a portable desktop keystore.
+Keep an editable JSON copy separately from the executable. Re-exporting the same project preserves its package identity; importing as a new copy creates a new identity. On-device signing keys are non-exportable and installation-specific. Preserve the original authoring-app installation to retain update compatibility, or use a portable desktop keystore.
 
 APK export requires API 26+. The visual runner targets API 36 and supports API 24+. Launcher labels currently have printable-ASCII and length restrictions, and exports use the Workshop icon. AAB export and Google Play publishing are not promised.
 
@@ -109,7 +123,9 @@ flowchart TD
 | `:sourceRunner` | Minimal native template for supported Java source builds. |
 | `tools/build-export.sh` | Desktop packaging and portable signing. |
 
-Preview and exported visual applications share the native runtime. The legacy HTML projection is not an equivalent execution target.
+Preview and exported visual applications share the native runtime. Behavioral parity is a core requirement, including media, networking, storage and timers. The legacy HTML projection is not an equivalent execution target and must not replace native APK export.
+
+The offline build pipeline includes `ApkTemplatePacker`, `OfflineApkBuilder`, `SourceNativeBuilder`, local Java/DEX tooling, runner templates and signature verification. These are protected architectural capabilities, not optional preview conveniences. See [AGENTS.md](AGENTS.md) for repository-wide preservation and verification requirements.
 
 ### Source-backed projects
 
@@ -135,7 +151,7 @@ After dependencies are cached:
 
 Output: `app/build/outputs/apk/debug/app-debug.apk`.
 
-The build embeds unsigned runner templates and Android API stubs. Standard debug signing is used. The 0.1.6 preview has a separate `.preview016` application ID suffix and versionCode 7, allowing it to coexist with 0.1.5. Export editable projects before uninstalling older builds; their signing keys and private data are installation-specific. Format v5 projects require 0.1.6 or later.
+The build embeds unsigned runner templates and Android API stubs. Standard debug signing is used. The 0.1.6 preview has a separate `.preview016` application ID suffix and versionCode 7, allowing it to coexist with 0.1.5. Export editable projects before uninstalling older builds; their signing keys and private data are installation-specific. The serializer supports project format versions 1–6 in the development tree, selecting the minimum required version for the features used. Older released builds may not understand newer formats.
 
 ### Desktop packaging
 
@@ -157,11 +173,11 @@ Set `GRADLE_OFFLINE=0` for the first dependency download. The script aligns, sig
 
 Host tests cover packaging and runtime logic; instrumentation and physical-device acceptance remain distinct. Test Quick Log persistence, independent installation, re-export updates, coexistence and airplane-mode operation. See the [build validation](docs/BUILD-VALIDATION.md) and [0.1.6 validation](docs/BUILD-VALIDATION-0.1.6.md) for recorded results and outstanding checks.
 
-## Toward a more expressive Workshop
+## Toward a more expressive Laminar Flow
 
-The long-term direction is a general-purpose, composable environment: richer layouts, reusable behaviors, typed program representations, media and time primitives, expanded local source toolchains, and recursive authoring.
+The long-term direction is a general-purpose, composable environment: richer layouts, reusable behaviors, typed program representations, deeper media and time integration, expanded local source toolchains, and recursive authoring.
 
-The strongest test of Workshop is not whether it can reproduce a predetermined demonstration. It is whether someone can use the ordinary authoring tools to build something the original developers did not anticipate — including a better Workshop.
+The strongest test of Laminar Flow is not whether it can reproduce a predetermined demonstration. It is whether someone can use the ordinary authoring tools to build something the original developers did not anticipate — including a better Laminar Flow.
 
 [Read the roadmap →](docs/ROADMAP.md)
 
@@ -169,7 +185,8 @@ The strongest test of Workshop is not whether it can reproduce a predetermined d
 
 | Document | Focus |
 | :--- | :--- |
-| [0.1.6 preview](docs/WORKSHOP-0.1.6.md) | Current features, credits and acceptance |
+| [Agent and contributor instructions](AGENTS.md) | Architectural preservation and verification |
+| [0.1.6 preview](docs/WORKSHOP-0.1.6.md) | Historical release features, credits and acceptance |
 | [0.1.6 implementation plan](docs/WORKSHOP-0.1.6-PLAN.md) | Proposed design and deferred work |
 | [0.1.5 release](docs/WORKSHOP-0.1.5.md) | Touch behaviors and geometry |
 | [Field notes](docs/FIELD-NOTES-0.1.5.md) | Technical observations and requirements |
@@ -183,7 +200,7 @@ The strongest test of Workshop is not whether it can reproduce a predetermined d
 
 **Calliope (ChatGPT)** — AI-assisted architecture, implementation, integration, regression testing and documentation.
 
-Workshop is distributed under the [MIT License](LICENSE). Third-party notices are available offline in **Settings → About Workshop → Open-source licenses**.
+Laminar Flow is distributed under the [MIT License](LICENSE). Third-party notices are available offline in **Settings → About Workshop → Open-source licenses**.
 
 ---
 
