@@ -27,19 +27,10 @@ android {
   }
 
   packaging { resources.excludes.addAll(listOf("META-INF/INDEX.LIST", "META-INF/*.SF", "META-INF/*.RSA", "META-INF/*.DSA", "META-INF/DEPENDENCIES")) }
-  signingConfigs {
-    create("debugConfig") {
-      storeFile = file("${rootDir}/debug.keystore")
-      storePassword = "android"
-      keyAlias = "androiddebugkey"
-      keyPassword = "android"
-    }
-  }
   buildTypes {
     debug {
       applicationIdSuffix = ".preview016"
       manifestPlaceholders["appLabel"] = "Workshop 0.1.6"
-      signingConfig = signingConfigs.getByName("debugConfig")
     }
     release {
       isMinifyEnabled = false
