@@ -1,8 +1,6 @@
 name: Build and release Workshop
 on:
   push:
-    paths:
-      - '.github/workflows/build-release.yml'
     branches: [main]
     tags: ['v*']
   workflow_dispatch:
